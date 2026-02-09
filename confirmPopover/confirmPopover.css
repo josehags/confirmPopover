@@ -1,0 +1,148 @@
+/* ===== BASE DO POPOVER ===== */
+.confirm-popover {
+  position: absolute;
+  z-index: 9999;
+
+  /* Usa as variáveis definidas no JS, com fallback */
+  background-color: var(--popover-bg, #ffffff);
+  border: 1px solid #d9d9d9;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+  padding: 8px 12px;
+  min-width: 140px;
+  width: max-content;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  /* Animação suave */
+  animation: fadeIn 0.2s ease-out;
+}
+
+/* Texto dinâmico */
+.confirm-text {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--popover-text-color, #3e3e3c);
+  white-space: nowrap;
+}
+
+/* ===== A SETINHA (TRIÂNGULO) ===== */
+.confirm-popover::before {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+
+  /* A cor da seta segue a cor do fundo do popover */
+  background-color: var(--popover-bg, #ffffff);
+
+  /* Bordas para combinar com a caixa */
+  border: 1px solid #d9d9d9;
+  /* A rotação de 45 graus cria o losango */
+  transform: rotate(45deg);
+}
+
+/* ===== POSICIONAMENTOS ===== */
+
+/* 1. BOTTOM (Abaixo do ícone, seta aponta p/ cima) */
+.position-bottom {
+  top: 100%; /* Começa logo abaixo do elemento pai */
+  right: -5px; /* Alinhado à direita */
+  margin-top: 10px; /* Espaço para a seta */
+}
+.position-bottom::before {
+  top: -6px; /* Seta sai para cima */
+  right: 12px;
+  border-bottom: none; /* Remove bordas internas da seta */
+  border-right: none;
+}
+
+/* 2. TOP (Acima do ícone, seta aponta p/ baixo) */
+.position-top {
+  bottom: 100%;
+  right: -5px;
+  margin-bottom: 10px;
+}
+.position-top::before {
+  bottom: -6px;
+  right: 12px;
+  border-top: none;
+  border-left: none;
+}
+
+/* 3. LEFT (À esquerda do ícone, seta aponta p/ direita) */
+.position-left {
+  right: 100%;
+  top: 50%;
+  transform: translateY(-50%); /* Centraliza verticalmente */
+  margin-right: 10px;
+}
+.position-left::before {
+  right: -6px;
+  top: calc(50% - 5px);
+  border-left: none;
+  border-bottom: none;
+}
+
+/* 4. RIGHT (À direita do ícone, seta aponta p/ esquerda) */
+.position-right {
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  margin-left: 10px;
+}
+.position-right::before {
+  left: -6px;
+  top: calc(50% - 5px);
+  border-top: none;
+  border-right: none;
+}
+
+/* ===== BOTÕES INTERNOS ===== */
+.buttons-wrapper {
+  display: flex;
+  gap: 4px;
+}
+
+.btn-confirm-yes,
+.btn-confirm-no {
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  padding: 2px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Estilo específico para ícones em fundo escuro vs claro */
+/* Aqui forçamos cores nos botões para garantir contraste */
+.btn-confirm-yes:hover {
+  background-color: rgba(76, 175, 80, 0.2);
+}
+.btn-confirm-no:hover {
+  background-color: rgba(244, 67, 54, 0.2);
+}
+
+.icon-yes {
+  color: #2e844a;
+}
+.icon-no {
+  color: #ea001e;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

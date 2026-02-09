@@ -1,0 +1,15 @@
+<template>
+  <!-- O style aqui recebe as variáveis de cor dinâmicas -->
+  <div class={popoverClass} style={popoverStyle} lwc:if={isVisible}>
+    <span class="confirm-text">{message}</span>
+
+    <div class="buttons-wrapper">
+      <button class="btn-confirm-yes" onclick={handleConfirm} title="Confirmar">
+        <lightning-icon icon-name="utility:check" size="xx-small" class="icon-yes slds-current-color"></lightning-icon>
+      </button>
+      <button class="btn-confirm-no" onclick={handleCancel} title="Cancelar">
+        <lightning-icon icon-name="utility:close" size="xx-small" class="icon-no slds-current-color"></lightning-icon>
+      </button>
+    </div>
+  </div>
+</template>
